@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAVD — Fundación Apoyo Vivienda Digna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2B22;
+    --ink-soft:#2B3B2F;
+    --ink-2:#324333;
+    --paper:#F1ECDF;
+    --paper-2:#E7E0CC;
+    --paper-3:#DED5BB;
+    --brick:#B04E22;
+    --brick-dark:#8A3818;
+    --brick-light:#C86A3D;
+    --ochre:#E0A93F;
+    --ochre-light:#F0C878;
+    --pine:#3B5344;
+    --pine-light:#5A7862;
+    --line:#C9BFA0;
+    --text-dark:#241C14;
+    --text-soft:#4A4132;
+    --text-light:#F5F1E6;
+    --font-display:'Fraunces', serif;
+    --font-grotesk:'Space Grotesk', sans-serif;
+    --font-body:'Source Serif 4', serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --shadow-sm:0 2px 10px rgba(30,43,34,0.08);
+    --shadow-md:0 10px 30px rgba(30,43,34,0.14);
+    --shadow-lg:0 22px 50px rgba(30,43,34,0.22);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--text-dark);
+    font-family:var(--font-body);
+    font-size:17.5px;
+    line-height:1.65;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(224,169,63,0.10), transparent 55%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(176,78,34,0.07), transparent 50%);
+  }
+
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+
+  :focus-visible{
+    outline:3px solid var(--ochre);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 34px;}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--brick);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:16px; height:1px;
+    background:var(--brick);
+    display:inline-block;
+  }
+
+  h1,h2,h3{
+    font-family:var(--font-display);
+    color:var(--ink);
+    letter-spacing:-0.01em;
+    font-weight:600;
+  }
+
+  section{scroll-margin-top:92px;}
+
+  /* reveal-on-scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal.d1{transition-delay:.08s;}
+  .reveal.d2{transition-delay:.16s;}
+  .reveal.d3{transition-delay:.24s;}
+  .reveal.d4{transition-delay:.32s;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(241,236,223,0.86);
+    backdrop-filter:blur(10px) saturate(1.1);
+    -webkit-backdrop-filter:blur(10px) saturate(1.1);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .25s ease, border-color .25s ease;
+  }
+  header.scrolled{ box-shadow:var(--shadow-sm); border-bottom-color:var(--ink); }
+
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 34px; max-width:1180px; margin:0 auto;
+  }
+
+  .brand{
+    display:flex; align-items:center; gap:12px;
+    font-family:var(--font-display);
+    font-weight:700; font-size:21px; color:var(--ink);
+    text-decoration:none;
+  }
+  .brand-mark{
+    width:38px; height:38px; border-radius:50%;
+    background:conic-gradient(from 200deg, var(--brick), var(--ochre), var(--pine), var(--brick));
+    display:grid; place-items:center; position:relative; flex-shrink:0;
+    box-shadow:var(--shadow-sm);
+  }
+  .brand-mark span{
+    width:30px; height:30px; border-radius:50%; background:var(--paper);
+    display:grid; place-items:center;
+    font-family:var(--font-mono); font-weight:500; font-size:12px; color:var(--ink);
+  }
+
+  nav ul{
+    list-style:none; display:flex; gap:8px;
+    font-family:var(--font-mono); font-size:13px; letter-spacing:.03em;
+  }
+  nav a{
+    text-decoration:none; color:var(--text-dark);
+    padding:9px 14px; border-radius:99px;
+    transition:background .18s ease, color .18s ease;
+  }
+  nav a:hover{ background:var(--paper-3); color:var(--brick-dark); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse 700px 420px at 78% 20%, rgba(224,169,63,0.16), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, #202F24 100%);
+    color:var(--text-light);
+    overflow:hidden;
+    padding:96px 0 84px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(245,241,230,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,241,230,0.05) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 900px 600px at 30% 30%, black, transparent 75%);
+  }
+
+  .hero-inner{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+
+  .hero .eyebrow{ color:var(--ochre-light); }
+  .hero .eyebrow::before{ background:var(--ochre-light); }
+
+  .hero h1{
+    font-size:clamp(38px, 5.2vw, 58px);
+    line-height:1.06; margin:16px 0 20px; color:var(--text-light);
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--ochre-light);
+    font-weight:500;
+  }
+
+  .hero p.lead{
+    font-family:var(--font-body); font-size:18px;
+    color:#D6D0BE; max-width:46ch;
+  }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:32px; }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-grotesk); font-weight:600; font-size:14px;
+    letter-spacing:.02em;
+    text-decoration:none; padding:15px 26px; border-radius:99px;
+    background:linear-gradient(135deg, var(--ochre-light), var(--ochre));
+    color:var(--ink); border:none;
+    box-shadow:0 6px 18px rgba(224,169,63,0.28);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{ transform:translateY(-3px); box-shadow:0 12px 26px rgba(224,169,63,0.4); }
+  .btn.ghost{
+    background:transparent; color:var(--text-light);
+    border:1.5px solid rgba(245,241,230,0.35);
+    box-shadow:none;
+  }
+  .btn.ghost:hover{ border-color:var(--ochre-light); background:rgba(245,241,230,0.06); }
+
+  .hero-figure{
+    background:rgba(245,241,230,0.04);
+    border:1px solid rgba(245,241,230,0.14);
+    border-radius:22px;
+    padding:26px 22px 20px;
+    backdrop-filter:blur(2px);
+    box-shadow:var(--shadow-lg);
+  }
+  .hero-figure svg{ width:100%; height:auto; }
+  .hero-figure .cap{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+    color:#93A296; text-transform:uppercase; margin-top:12px; text-align:center;
+  }
+  .draw-line{
+    stroke-dasharray:900;
+    stroke-dashoffset:900;
+    animation:draw 2.6s ease forwards .3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  /* stat strip */
+  .stat-strip{
+    position:relative; z-index:1;
+    margin-top:64px;
+    display:grid; grid-template-columns:repeat(3,1fr);
+    border-top:1px solid rgba(245,241,230,0.15);
+    padding-top:28px;
+  }
+  .stat-strip div{ padding:0 24px; border-left:1px solid rgba(245,241,230,0.15); }
+  .stat-strip div:first-child{ border-left:none; padding-left:0; }
+  .stat-strip .num{
+    font-family:var(--font-display); font-size:30px; color:var(--ochre-light); font-weight:600;
+  }
+  .stat-strip .lbl{
+    font-family:var(--font-mono); font-size:12px; color:#A9B2A2; margin-top:6px;
+  }
+
+  /* ---------- proceso ---------- */
+  .proceso{ padding:100px 0; }
+  .proceso .heading{ max-width:60ch; margin-bottom:52px; }
+  .proceso h2{ font-size:clamp(28px,3.4vw,38px); margin-top:12px; }
+
+  .steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .step{
+    background:var(--paper); border:1px solid var(--line); border-radius:18px;
+    padding:30px 24px 34px; position:relative;
+    box-shadow:var(--shadow-sm);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .step:hover{ transform:translateY(-6px); box-shadow:var(--shadow-md); border-color:var(--ochre); }
+  .step-num{
+    font-family:var(--font-mono); font-size:34px; color:var(--paper-3);
+    -webkit-text-stroke:1px var(--brick); color:transparent;
+    line-height:1;
+  }
+  .step h3{ font-size:19px; margin:16px 0 10px; line-height:1.25; }
+  .step p{ font-size:14.5px; color:var(--text-soft); }
+
+  /* ---------- contacto banda ---------- */
+  .contacto-cta{
+    position:relative;
+    background:linear-gradient(120deg, var(--pine) 0%, #2E4536 100%);
+    color:var(--text-light); padding:64px 0; text-align:center;
+    border-radius:28px; margin:0 34px; overflow:hidden;
+  }
+  .contacto-cta::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle 400px at 85% -20%, rgba(224,169,63,0.25), transparent 60%);
+  }
+  .contacto-cta > *{ position:relative; z-index:1; }
+  .contacto-cta .eyebrow{ color:#BFD1C4; }
+  .contacto-cta .eyebrow::before{ background:#BFD1C4; }
+  .contacto-cta h2{ color:var(--text-light); font-size:clamp(24px,3vw,32px); margin:12px 0 10px; }
+  .contacto-cta p{ color:#D6E0D8; }
+  .contacto-cta a.mail{
+    font-family:var(--font-mono); color:var(--ochre-light); text-decoration:none;
+    border-bottom:1px solid var(--ochre-light); padding-bottom:1px;
+  }
+
+  footer{
+    background:var(--ink); color:#AEB8AC; padding:36px 0 30px;
+    font-family:var(--font-mono); font-size:13px; margin-top:60px;
+  }
+  footer .wrap{
+    display:flex; flex-wrap:wrap; gap:10px 30px;
+    justify-content:space-between; align-items:center;
+  }
+  footer .fbrand{ font-family:var(--font-display); font-size:16px; color:var(--text-light); }
+  footer .fitems{ display:flex; gap:24px; flex-wrap:wrap; }
+
+  /* ---------- historia ---------- */
+  .historia{ padding:100px 0; }
+  .historia .intro{ max-width:74ch; }
+  .historia h2{ font-size:clamp(28px,3.4vw,38px); }
+  .historia > .wrap > p{ margin-top:18px; color:var(--text-soft); font-size:17.5px; }
+
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:44px; }
+  .card{
+    border:1px solid var(--line); border-radius:18px; padding:30px;
+    background:var(--paper); box-shadow:var(--shadow-sm);
+    transition:box-shadow .25s ease, transform .25s ease;
+  }
+  .card:hover{ box-shadow:var(--shadow-md); transform:translateY(-4px); }
+  .card .eyebrow{ margin-bottom:10px; }
+  .card h3{ font-size:19px; margin-bottom:10px; }
+  .card p{ color:var(--text-soft); font-size:15.5px; }
+
+  .lider{
+    grid-column:1 / -1;
+    display:flex; gap:22px; align-items:flex-start;
+    background:linear-gradient(120deg, var(--paper-2), var(--paper));
+    border:1px solid var(--line); border-radius:18px; padding:30px;
+  }
+  .lider .avatar{
+    width:64px; height:64px; border-radius:50%; flex-shrink:0;
+    background:conic-gradient(from 140deg, var(--brick), var(--ochre));
+    display:grid; place-items:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .lider .avatar span{
+    width:56px; height:56px; border-radius:50%; background:var(--paper);
+    display:grid; place-items:center;
+    font-family:var(--font-display); font-weight:700; color:var(--brick-dark); font-size:18px;
+  }
+  .lider h3{ font-size:17px; margin-bottom:6px; }
+  .lider p{ font-size:15px; color:var(--text-soft); }
+
+  /* ---------- equipo ---------- */
+  .equipo{ padding:100px 0; }
+  .equipo h2{ font-size:clamp(28px,3.4vw,38px); max-width:34ch; }
+  .equipo > .wrap > p.sub{ margin-top:16px; max-width:62ch; color:var(--text-soft); font-size:17.5px; }
+
+  .team-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:48px; }
+  .team-card{
+    border:1px solid var(--line); border-radius:18px; padding:28px 20px;
+    text-align:center; background:var(--paper); box-shadow:var(--shadow-sm);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .team-card:hover{ transform:translateY(-6px) rotate(-0.5deg); box-shadow:var(--shadow-md); }
+  .team-card .avatar{
+    width:72px; height:72px; margin:0 auto 16px; border-radius:50%;
+    display:grid; place-items:center;
+    font-family:var(--font-display); font-weight:700; font-size:19px; color:var(--ink);
+  }
+  .team-card:nth-child(1) .avatar{ background:linear-gradient(135deg, var(--ochre-light), var(--ochre)); }
+  .team-card:nth-child(2) .avatar{ background:linear-gradient(135deg, #C9A6E0, #9C7BB8); color:#3A2A48; }
+  .team-card:nth-child(3) .avatar{ background:linear-gradient(135deg, #9FC8D6, #6FA3B3); color:#20404A; }
+  .team-card:nth-child(4) .avatar{ background:linear-gradient(135deg, #A9CBA0, #7CA872); color:#28401F; }
+  .team-card h3{ font-size:15.5px; }
+  .team-card .role{ font-family:var(--font-mono); font-size:11px; color:var(--text-soft); margin-top:4px; text-transform:uppercase; letter-spacing:.06em; }
+
+  .join-strip{
+    margin-top:52px; border:1.5px dashed var(--brick); border-radius:20px;
+    padding:34px; display:flex; align-items:center; justify-content:space-between;
+    gap:26px; flex-wrap:wrap; background:rgba(224,169,63,0.06);
+  }
+  .join-strip h3{ font-size:20px; }
+  .join-strip p{ font-size:15px; color:var(--text-soft); max-width:52ch; margin-top:6px; }
+
+  /* ---------- FAQ ---------- */
+  .faq{ padding:100px 0 110px; }
+  .faq h2{ font-size:clamp(28px,3.4vw,38px); }
+  .faq > .wrap > p.lead{ margin:14px 0 40px; color:var(--text-soft); max-width:60ch; font-size:17.5px; }
+
+  .faq-list{ max-width:840px; display:flex; flex-direction:column; gap:12px; }
+
+  details{
+    border:1px solid var(--line); border-radius:16px; background:var(--paper);
+    padding:0 8px; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  details[open]{ border-color:var(--ochre); box-shadow:var(--shadow-sm); }
+
+  summary{
+    list-style:none; cursor:pointer; padding:22px 16px;
+    display:flex; align-items:center; gap:16px;
+    font-family:var(--font-grotesk); font-weight:600; font-size:16.5px; color:var(--ink);
+  }
+  summary::-webkit-details-marker{ display:none; }
+
+  summary .qnum{
+    font-family:var(--font-mono); font-size:12px; color:var(--brick);
+    border:1px solid var(--brick); border-radius:50%;
+    width:26px; height:26px; display:grid; place-items:center; flex-shrink:0;
+  }
+  summary .qtext{ flex:1; }
+  summary .plus{
+    width:22px; height:22px; position:relative; flex-shrink:0;
+  }
+  summary .plus::before, summary .plus::after{
+    content:""; position:absolute; background:var(--brick);
+    top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  summary .plus::before{ width:14px; height:2px; }
+  summary .plus::after{ width:2px; height:14px; transition:transform .2s ease; }
+  details[open] summary .plus::after{ transform:translate(-50%,-50%) rotate(90deg) scaleY(0); }
+
+  details p{ padding:0 16px 26px 58px; color:var(--text-soft); max-width:70ch; font-size:15.5px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr 1fr; }
+    .grid2{ grid-template-columns:1fr; }
+    .team-grid{ grid-template-columns:1fr 1fr; }
+    .stat-strip{ grid-template-columns:1fr; gap:18px; }
+    .stat-strip div{ border-left:none; padding-left:0; border-top:1px solid rgba(245,241,230,0.15); padding-top:14px; }
+    .stat-strip div:first-child{ border-top:none; padding-top:0; }
+  }
+  @media (max-width:640px){
+    nav ul{ display:none; }
+    .nav-inner{ justify-content:center; }
+    .steps{ grid-template-columns:1fr; }
+    .team-grid{ grid-template-columns:1fr; }
+    .wrap{ padding:0 20px; }
+    .contacto-cta{ margin:0 20px; padding:48px 24px; }
+    .join-strip{ flex-direction:column; align-items:flex-start; }
+    footer .wrap{ flex-direction:column; align-items:flex-start; gap:14px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand">
+      <span class="brand-mark"><span>F</span></span>
+      FAVD
+    </a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== INICIO ===================== -->
+<section id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="reveal in">
+          <p class="eyebrow">Fundación Apoyo Vivienda Digna</p>
+          <h1>Construyendo <em>viviendas dignas</em>, un acceso a la vez.</h1>
+          <p class="lead">FAVD impulsa mejoras de habitabilidad como rampas de acceso, arreglos de baños y adecuación de espacios, entregando apoyo inicial para que las familias puedan continuar avanzando hacia una vivienda digna.</p>
+          <div class="cta-row">
+            <a href="#faq" class="btn">Ver preguntas frecuentes</a>
+            <a href="#historia" class="btn ghost">Conocer la fundación</a>
+          </div>
+        </div>
+
+        <div class="hero-figure reveal in d1">
+          <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="draw-line" d="M60 200 L60 110 L150 60 L240 110 L240 200 Z" stroke="#E0A93F" stroke-width="2.2" stroke-linejoin="round"/>
+            <path class="draw-line" d="M50 116 L150 58 L250 116" stroke="#E0A93F" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="95" y="145" width="34" height="55" stroke="#F5F1E6" stroke-width="1.6"/>
+            <rect x="165" y="145" width="40" height="34" stroke="#F5F1E6" stroke-width="1.6"/>
+            <line x1="185" y1="145" x2="185" y2="179" stroke="#F5F1E6" stroke-width="1"/>
+            <line x1="165" y1="162" x2="205" y2="162" stroke="#F5F1E6" stroke-width="1"/>
+            <path class="draw-line" d="M240 200 L300 200 L240 165 Z" stroke="#C86A3D" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="248" y1="196" x2="248" y2="185" stroke="#C86A3D" stroke-width="1"/>
+            <line x1="262" y1="196" x2="262" y2="177" stroke="#C86A3D" stroke-width="1"/>
+            <line x1="276" y1="196" x2="276" y2="170" stroke="#C86A3D" stroke-width="1"/>
+            <line x1="60" y1="212" x2="240" y2="212" stroke="#5A7862" stroke-width="1"/>
+            <text x="118" y="208" fill="#93A296" font-family="IBM Plex Mono" font-size="9">ancho vivienda</text>
+            <line x1="252" y1="210" x2="300" y2="210" stroke="#5A7862" stroke-width="1"/>
+            <text x="255" y="207" fill="#93A296" font-family="IBM Plex Mono" font-size="8">rampa</text>
+          </svg>
+          <p class="cap">Plano de referencia — mejora de acceso</p>
+        </div>
+      </div>
+
+      <div class="stat-strip reveal in d2">
+        <div>
+          <div class="num">4</div>
+          <div class="lbl">Etapas de intervención</div>
+        </div>
+        <div>
+          <div class="num">100%</div>
+          <div class="lbl">Gestión solidaria y sin costo</div>
+        </div>
+        <div>
+          <div class="num">1</div>
+          <div class="lbl">Comunidad, Quebrada Alvarado, Olmué</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proceso">
+    <div class="wrap">
+      <div class="heading reveal">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2>Cuatro etapas para llegar a cada hogar</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal d1">
+          <p class="step-num">01</p>
+          <h3>Diagnóstico</h3>
+          <p>Levantamos información en terreno para identificar las necesidades reales de las familias y priorizar los casos más urgentes.</p>
+        </div>
+        <div class="step reveal d2">
+          <p class="step-num">02</p>
+          <h3>Alianzas estratégicas</h3>
+          <p>Vinculación con vecinos, municipalidades, empresas locales y voluntarios para obtener apoyo emocional, técnico, material y en recursos.</p>
+        </div>
+        <div class="step reveal d3">
+          <p class="step-num">03</p>
+          <h3>Planificación y priorización</h3>
+          <p>Se definen metas claras, etapas de trabajo y su calendario de intervención según impacto social y disponibilidad de fondos.</p>
+        </div>
+        <div class="step reveal d4">
+          <p class="step-num">04</p>
+          <h3>Participación de beneficiarios</h3>
+          <p>Involucramos a las familias en el proceso de mejora, fortaleciendo el compromiso, el cuidado de las viviendas y el sentido comunitario.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contacto-cta reveal">
+    <div class="wrap">
+      <p class="eyebrow">¿Alguna pregunta?</p>
+      <h2>Escríbenos y te contamos más sobre el proyecto</h2>
+      <p>Envía un correo a <a class="mail" href="mailto:contacto.favd@gmail.com">contacto.favd@gmail.com</a> para obtener más información.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HISTORIA ===================== -->
+<section id="historia" class="historia">
+  <div class="wrap">
+    <div class="intro reveal">
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Nuestra historia</h2>
+      <p>La fundación FAVD — Fundación Apoyo Vivienda Digna — es una organización sin fines de lucro. Nacemos desde la necesidad de apoyar a personas, familias y comunidades que enfrentan condiciones de habitabilidad deficientes, barreras de acceso en sus hogares y dificultades para mejorar sus entornos de vida. Nuestra acción se basa en el trabajo solidario, la gestión comunitaria y la convicción de que una vivienda adecuada es un derecho fundamental para el bienestar social.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card reveal d1">
+        <span class="eyebrow">Misión</span>
+        <h3>Mejorar la calidad de vida</h3>
+        <p>Promovemos el acceso a una vivienda digna, segura y habitable, a través de la construcción, reparación y mejoramiento de viviendas, accesos y espacios domésticos.</p>
+      </div>
+      <div class="card reveal d2">
+        <span class="eyebrow">Visión</span>
+        <h3>Comunidades más humanas</h3>
+        <p>Ser una fundación reconocida por su compromiso con la dignidad habitacional, la inclusión social y la accesibilidad universal, para el bienestar físico, social y emocional de cada persona.</p>
+      </div>
+
+      <div class="lider reveal d3">
+        <div class="avatar"><span>MS</span></div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:6px;">Liderazgo</p>
+          <h3>Marisella Shee Olguín</h3>
+          <p>Directora y representante legal de FAVD. Su compromiso social con la mejora de habitabilidad y la accesibilidad en comunidades vulnerables impulsa el trabajo colaborativo con organizaciones territoriales, instituciones públicas y redes solidarias para desarrollar soluciones sostenibles con impacto comunitario.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EQUIPO ===================== -->
+<section id="equipo" class="equipo">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Personas detrás de FAVD</p>
+      <h2>Este es nuestro equipo</h2>
+      <p class="sub">Somos un equipo formado por personas con distintas experiencias de vida y miradas diversas, que han transformado sus desafíos en una fuerza común para hacer lo que más nos inspira: ayudar y construir oportunidades para otros.</p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card reveal d1">
+        <div class="avatar">MS</div>
+        <h3>Marisella Shee Olguín</h3>
+        <p class="role">Directora</p>
+      </div>
+      <div class="team-card reveal d2">
+        <div class="avatar">CV</div>
+        <h3>Cristian Valderrama</h3>
+        <p class="role">Equipo FAVD</p>
+      </div>
+      <div class="team-card reveal d3">
+        <div class="avatar">CV</div>
+        <h3>Cristian Valenzuela</h3>
+        <p class="role">Equipo FAVD</p>
+      </div>
+      <div class="team-card reveal d4">
+        <div class="avatar">EO</div>
+        <h3>Elena Olguín</h3>
+        <p class="role">Equipo FAVD</p>
+      </div>
+    </div>
+
+    <div class="join-strip reveal">
+      <div>
+        <h3>Únete al equipo</h3>
+        <p>Buscamos voluntarios que crean en la solidaridad y la dignidad como base del desarrollo comunitario, dispuestos a aportar su tiempo y habilidades para mejorar las condiciones de vida de quienes lo necesitan.</p>
+      </div>
+      <a href="mailto:contacto.favd@gmail.com" class="btn">Quiero ser voluntario</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>¿En qué podemos ayudarte?</h2>
+      <p class="lead">Elige una pregunta para ver la respuesta.</p>
+    </div>
+
+    <div class="faq-list">
+      <details class="reveal">
+        <summary><span class="qnum">1</span><span class="qtext">¿Qué es la fundación FAVD?</span><span class="plus"></span></summary>
+        <p>Es una organización que trabaja para ayudar a personas y familias a acceder a una vivienda segura, digna y adecuada para vivir.</p>
+      </details>
+      <details class="reveal d1">
+        <summary><span class="qnum">2</span><span class="qtext">¿Qué tipo de apoyo ofrecen?</span><span class="plus"></span></summary>
+        <p>Ofrecemos orientación e información sobre programas de vivienda, y apoyo comunitario en la construcción y mejora de viviendas y accesos, para mejorar las condiciones de vida de las familias.</p>
+      </details>
+      <details class="reveal d2">
+        <summary><span class="qnum">3</span><span class="qtext">¿Cómo puedo solicitar ayuda?</span><span class="plus"></span></summary>
+        <p>Puedes contactarnos a través de nuestros canales oficiales: correo o WhatsApp.</p>
+      </details>
+      <details class="reveal d3">
+        <summary><span class="qnum">4</span><span class="qtext">¿Puedo ser voluntario en la fundación?</span><span class="plus"></span></summary>
+        <p>¡Sí! Siempre estamos buscando personas que quieran donar lo más valioso que tienen, que es el tiempo. Puedes escribirnos o completar el formulario en la página web.</p>
+      </details>
+      <details class="reveal d4">
+        <summary><span class="qnum">5</span><span class="qtext">¿Tiene algún costo?</span><span class="plus"></span></summary>
+        <p>¡No! No tiene costo alguno, ya que la idea es apoyar.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand">FAVD — Fundación Apoyo Vivienda Digna</span>
+    <div class="fitems">
+      <span>contacto.favd@gmail.com</span>
+      <span>Quebrada Alvarado, Olmué</span>
+      <span>+56 9 3540 1374</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header shadow on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal:not(.in)');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
