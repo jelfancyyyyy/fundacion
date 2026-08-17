@@ -211,6 +211,21 @@
   }
   .btn.ghost:hover{ border-color:var(--ochre-light); background:rgba(245,241,230,0.06); }
 
+  .btn-donate{
+    background:linear-gradient(135deg, var(--brick-light), var(--brick-dark));
+    color:var(--text-light);
+    box-shadow:0 6px 18px rgba(176,78,34,0.4);
+    position:relative;
+  }
+  .btn-donate::before{
+    content:"♥";
+    font-size:14px;
+  }
+  .btn-donate:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(176,78,34,0.5);
+  }
+
   .hero-figure{
     background:rgba(245,241,230,0.04);
     border:1px solid rgba(245,241,230,0.14);
@@ -462,6 +477,7 @@
           <h1>Construyendo <em>viviendas dignas</em>, un acceso a la vez.</h1>
           <p class="lead">FAVD impulsa mejoras de habitabilidad como rampas de acceso, arreglos de baños y adecuación de espacios, entregando apoyo inicial para que las familias puedan continuar avanzando hacia una vivienda digna.</p>
           <div class="cta-row">
+            <a href="https://ko-fi.com/jeannkaaa" target="_blank" rel="noopener noreferrer" class="btn btn-donate">Dona a nuestra causa</a>
             <a href="#faq" class="btn">Ver preguntas frecuentes</a>
             <a href="#historia" class="btn ghost">Conocer la fundación</a>
           </div>
@@ -650,6 +666,10 @@
       <details class="reveal d4">
         <summary><span class="qnum">5</span><span class="qtext">¿Tiene algún costo?</span><span class="plus"></span></summary>
         <p>¡No! No tiene costo alguno, ya que la idea es apoyar.</p>
+      </details>
+      <details class="reveal d4">
+        <summary><span class="qnum">6</span><span class="qtext">¿Cómo se financian?</span><span class="plus"></span></summary>
+        <p>Nos financiamos con fondos del Estado y con donaciones de terceros, es decir, personas comunes que quieren aportar a la causa. Si quieres colaborar, puedes hacerlo a través de nuestra página de donaciones.</p>
       </details>
     </div>
   </div>
